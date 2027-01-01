@@ -10,7 +10,10 @@ This teaches the hearing people at that table the first six lines.
 3. IRIS 5 reads you and shows what a signer would have read.
 4. If the key words came through, the dish crosses the table.
 
-An empty plate takes any sentence you type.
+An empty plate takes any sentence you type. Its clip is read back first, and the badge says if the avatar signed it unclearly.
+
+That check exists because the avatar's first salt clip was read as "Can you pass the train?" (`evidence/round-trip.json`).
+It is still on the salt dish as "Unclear sample".
 
 ## Sign-Speak API
 
@@ -21,7 +24,7 @@ An empty plate takes any sentence you type.
 
 - `api/read.js`, `api/sign.js` and `api/job.js` call the API. The key stays on the server.
 - The model only reads. Plain code in `public/index.html` (`judge`) compares key words: half or more, including the line's main word, and the dish moves.
-- "Use the sample signer" sends the avatar's clip through the same path, for people without a camera. It is labelled on screen.
+- The sample buttons send the avatar's clip through the same path, for people without a camera. It is labelled on screen.
 - The recording goes to Sign-Speak to be read. This site keeps no copy.
 
 ## Limits

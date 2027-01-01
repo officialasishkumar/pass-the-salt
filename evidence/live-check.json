@@ -1,24 +1,22 @@
 {
  "site": "https://pass-the-salt-two.vercel.app",
- "at": "2027-01-01T04:41:16.653Z",
+ "at": "2027-01-01T04:44:06.022Z",
  "out": [
   {
    "id": "salt",
    "line": "Can you pass the salt?",
-   "read": "Can you pass the train?",
+   "read": "Can you pass the salt?",
    "model": "iris.5.glance",
-   "seconds": 11.821,
+   "seconds": 15.614,
    "pass": true,
-   "missed": [
-    "salt"
-   ]
+   "missed": []
   },
   {
    "id": "day",
    "line": "How was your day?",
-   "read": "How's your day?",
+   "read": "How was your day?",
    "model": "iris.5.glance",
-   "seconds": 18.078,
+   "seconds": 18.328,
    "pass": true,
    "missed": []
   },
@@ -27,7 +25,7 @@
    "line": "I will tell you why we are laughing.",
    "read": "I'll tell you why we laugh.",
    "model": "iris.5.glance",
-   "seconds": 12.865,
+   "seconds": 19.706,
    "pass": true,
    "missed": []
   },
@@ -36,7 +34,7 @@
    "line": "Do you want more food?",
    "read": "Do you want more food?",
    "model": "iris.5.glance",
-   "seconds": 17.615,
+   "seconds": 9.623,
    "pass": true,
    "missed": []
   },
@@ -45,7 +43,7 @@
    "line": "Do you need help?",
    "read": "Do you need help?",
    "model": "iris.5.glance",
-   "seconds": 10.796,
+   "seconds": 10.74,
    "pass": true,
    "missed": []
   },
@@ -54,7 +52,7 @@
    "line": "I love you.",
    "read": "I love you.",
    "model": "iris.5.glance",
-   "seconds": 10.44,
+   "seconds": 9.623,
    "pass": true,
    "missed": []
   }
