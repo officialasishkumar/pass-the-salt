@@ -4,6 +4,6 @@
 - Live: https://pass-the-salt-two.vercel.app (Vercel; Cloudflare was not signed in on 1 Jan).
 - Repo: https://github.com/officialasishkumar/pass-the-salt (public).
 - Deploys: push to `main` (Vercel Git integration).
-- Tested live 1 Jan 10:14 IST: all six clips, both salt samples, own line with read-back, camera path with a fake test pattern. Not tested with a real person signing.
+- Tested live 1 Jan 10:14 IST: all six clips, both salt samples, own line with read-back, camera path in headless Chrome fed the help clip as its camera (read "Do you need help?", passed). Not tested with a real person signing.
 - Key: `.env.local` and the Vercel production secret `SIGN_SPEAK_API_KEY`. Never in git.
 - Must stay up through 5 Jan 2027.
