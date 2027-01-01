@@ -40,6 +40,7 @@ h1 small{display:block;margin-top:10px;font:700 17px/1.25 Figtree,system-ui,sans
 #done{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;display:none}
 #done b{display:block;font:400 clamp(44px,9vh,92px)/1 Gloock,Georgia,serif;color:var(--tomato)}
 .full #done{display:block}
+.link:disabled{opacity:.45;cursor:default}
 .link{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-weight:700;padding:10px}
 dialog{border:0;padding:0;margin:auto;width:min(940px,94vw);max-height:96vh;color:var(--ink);background:var(--plate);border-radius:6px;box-shadow:0 30px 80px rgba(30,12,0,.6);border-top:12px solid var(--tomato)}
 dialog::backdrop{background:rgba(50,24,8,.62)}
@@ -97,7 +98,7 @@ figure.rec{box-shadow:0 0 0 6px var(--tomato)}
       <figure id="camfig"><video id="cam" muted playsinline></video><div id="hand" aria-hidden="true"><svg width="92" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34V14a4 4 0 0 1 8 0v14V9a4 4 0 0 1 8 0v19V13a4 4 0 0 1 8 0v24c0 12-6 20-16 20-8 0-11-5-15-12l-5-9c-2-4 3-7 6-4z"/></svg></div><div id="count3" aria-hidden="true"></div><figcaption id="camcap">You</figcaption></figure>
     </div>
     <div id="result" role="status" aria-live="polite"></div>
-    <div class="acts"><button class="main" id="sign-btn">Sign it</button><button class="link" id="sample-btn">No camera? Use the sample signer</button></div>
+    <div class="acts"><button class="main" id="sign-btn">Sign it</button><button class="link" id="sample-btn">No camera? Use the sample signer</button><button class="link" id="unclear-btn" hidden>Unclear sample</button></div>
   </div>
 </dialog>
 
@@ -166,7 +167,7 @@ const dlg = $('#dlg'), cam = $('#cam'), clip = $('#clip'), signBtn = $('#sign-bt
 const say = (html) => { result.innerHTML = html; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const busy = (on) => { signBtn.disabled = on; sampleBtn.disabled = on || !clipUrl; $('#make').disabled = on; };
+const busy = (on) => { signBtn.disabled = on; sampleBtn.disabled = $('#unclear-btn').disabled = on || !clipUrl; $('#make').disabled = on; };
 
 function setClip(url) { clipUrl = url; $('#back').textContent = ''; $('#back').className = ''; if (url) { clip.src = url; clip.defaultPlaybackRate = clip.playbackRate = .6; clip.play().catch(() => {}); } else { clip.removeAttribute('src'); clip.load(); } }
 function open(d) {
@@ -174,6 +175,8 @@ function open(d) {
   $('#panel').classList.toggle('isown', d.id === 'own');
   $('#line').textContent = d.line;
   setClip(d.id === 'own' ? null : `clips/${d.id}.mp4`);
+  const two = d.id === 'salt';
+  sampleBtn.textContent = two ? 'Clear sample' : 'No camera? Use the sample signer'; $('#unclear-btn').hidden = !two;
   say(''); signBtn.textContent = 'Sign it'; busy(false);
   signBtn.disabled = d.id === 'own';
   dlg.showModal();
@@ -247,11 +250,11 @@ signBtn.onclick = async () => {
     signBtn.textContent = 'Again'; busy(false);
   }
 };
-sampleBtn.onclick = async () => {
+const useSample = async (src) => {
   const me = run; busy(true); say('<div class="wait"><i></i>Reading you…</div>');
   try {
     if (cur.gen) return await readClip(null, true, cur.gen);
-    const r = await fetch(clipUrl); if (!r.ok) throw new Error('The sample clip is missing.');
+    const r = await fetch(src); if (!r.ok) throw new Error('The sample clip is missing.');
     const raw = await r.blob(); if (me !== run) return;
     await readClip(new Blob([raw], { type: 'video/mp4' }), true);
   } catch (e) { if (me === run) { say(`<div class="miss">${esc(e.message)}</div>`); busy(false); } }
@@ -266,6 +269,8 @@ async function readBack(gen, text, me) {
     tag.textContent = ok ? `Read back: ${j.text}` : `Signed unclearly: ${j.text || 'nothing read'}`; tag.className = ok ? 'good' : 'poor';
   } catch { if (me === run) { tag.textContent = 'Not checked'; tag.className = 'poor'; } }
 }
+sampleBtn.onclick = () => useSample(clipUrl);
+$('#unclear-btn').onclick = () => useSample('clips/salt-unclear.mp4');
 $('#own').onsubmit = async (e) => {
   e.preventDefault(); const text = $('#owntext').value.trim(); if (!text) return $('#owntext').focus();
   const me = ++run; stopCam(); setClip(null); busy(true); say('<div class="wait"><i></i>Making the clip…</div>');
