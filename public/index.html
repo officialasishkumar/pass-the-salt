@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pass the Salt</title>
+<meta name="description" content="Learn to sign six lines for the dinner table. A dish crosses the table when your signing can be read.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23b5452c'/><circle cx='16' cy='16' r='9' fill='%23fbf4e4'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--linen:#e9dcc0;--linen2:#dccba6;--wood:#7a4526;--wood2:#64361c;--tomato:#b5392a;--leaf:#4b6b32;--ink:#2b1a10;--plate:#fdf8ec;--rim:#d9c9a5;--yolk:#eeb33b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:500 17px/1.35 Figtree,system-ui,sans-serif;color:var(--ink);overflow:hidden;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 2px,transparent 2px 130px),repeating-linear-gradient(90deg,var(--wood) 0 130px,var(--wood2) 130px 260px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid #10408f;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#table{position:fixed;inset:0;perspective:1200px}
+#cloth{position:absolute;inset:0 11%;box-shadow:0 0 40px rgba(0,0,0,.45);
+ background:
+ linear-gradient(90deg,transparent 0 26px,var(--tomato) 26px 32px,transparent 32px 40px,var(--tomato) 40px 42px,transparent 42px calc(100% - 42px),var(--tomato) calc(100% - 42px) calc(100% - 40px),transparent calc(100% - 40px) calc(100% - 32px),var(--tomato) calc(100% - 32px) calc(100% - 26px),transparent calc(100% - 26px)),
+ repeating-linear-gradient(0deg,rgba(120,90,40,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,40,.07) 0 1px,transparent 1px 3px),linear-gradient(160deg,var(--linen),var(--linen2))}
+.seat{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;pointer-events:none}
+.seat .setting{width:min(21vh,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--plate) 0 56%,#efe4c9 57% 60%,var(--plate) 61%);box-shadow:0 8px 14px rgba(60,30,10,.35),inset 0 0 0 2px var(--rim);display:grid;place-items:center;text-align:center;font:400 clamp(17px,2.6vh,24px)/1.05 Gloock,Georgia,serif}
+.seat svg{height:min(18vh,146px);filter:drop-shadow(0 4px 4px rgba(60,30,10,.35))}
+#them{top:-5vh}#you{bottom:-5vh}
+#them .setting{padding-top:4vh}#you .setting{padding-bottom:4vh}
+h1{position:absolute;left:calc(11% + 62px);top:26px;font:400 clamp(30px,5vh,48px)/.95 Gloock,Georgia,serif;max-width:4.6em;color:var(--tomato)}
+#count{position:absolute;right:calc(11% + 62px);top:28px;font:400 clamp(30px,5vh,48px)/1 Gloock,Georgia,serif}
+.dish{position:absolute;left:var(--x);top:var(--y);width:min(20vh,15vw);aspect-ratio:1;border:0;padding:0;background:none;transform:translate(-50%,-50%);transition:left 1.3s cubic-bezier(.3,.9,.3,1),top 1.3s cubic-bezier(.3,.9,.3,1),width 1.3s}
+.dish svg{width:100%;height:100%;display:block;filter:drop-shadow(0 9px 8px rgba(60,30,10,.38));transition:transform .2s}
+.dish:hover svg{transform:scale(1.05) rotate(-3deg)}
+.dish span{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:clamp(13px,2vh,17px);background:var(--plate);padding:2px 10px;border-radius:3px;box-shadow:0 2px 3px rgba(60,30,10,.3)}
+.dish.passed{width:min(11vh,8.5vw)}
+.dish.passed span{background:var(--leaf);color:#fff;font-size:12px;top:calc(100% - 4px)}
+#done{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;display:none}
+#done b{display:block;font:400 clamp(44px,9vh,92px)/1 Gloock,Georgia,serif;color:var(--tomato)}
+.full #done{display:block}
+.link{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-weight:700;padding:10px}
+dialog{border:0;padding:0;margin:auto;width:min(940px,94vw);max-height:96vh;color:var(--ink);background:var(--plate);border-radius:6px;box-shadow:0 30px 80px rgba(30,12,0,.6);border-top:12px solid var(--tomato)}
+dialog::backdrop{background:rgba(50,24,8,.62)}
+#panel{padding:22px 26px 24px}
+#line{font:400 clamp(28px,4.6vw,46px)/1.05 Gloock,Georgia,serif;padding-right:56px;text-wrap:balance}
+#close{position:absolute;right:14px;top:20px;width:46px;height:46px;border:0;border-radius:50%;background:#efe4c9;font-size:24px;line-height:1}
+#own{display:none;gap:10px;margin-top:14px}
+.isown #own{display:flex}
+#own input{flex:1;min-width:0;padding:13px 14px;border:2px solid var(--ink);border-radius:4px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+figure{position:relative;aspect-ratio:4/3;background:#3a2415;border-radius:4px;overflow:hidden}
+figure video{width:100%;height:100%;object-fit:cover;display:block}
+#cam{transform:scaleX(-1)}
+figcaption{position:absolute;left:10px;top:10px;background:var(--plate);padding:2px 10px;border-radius:3px;font-weight:700;font-size:15px}
+#count3{position:absolute;inset:0;display:grid;place-items:center;font:400 130px/1 Gloock,Georgia,serif;color:#fff;text-shadow:0 4px 20px #000}
+figure.rec{box-shadow:0 0 0 6px var(--tomato)}
+#hand{position:absolute;inset:0;display:grid;place-items:center;color:#f3e3c4}
+#result{min-height:92px;margin-top:16px;display:flex;flex-direction:column;justify-content:center}
+#result small{font-size:15px;font-weight:700}
+#result q{font:400 clamp(25px,3.6vw,38px)/1.1 Gloock,Georgia,serif;quotes:"“" "”"}
+#result .miss{font-weight:700;color:#9c2a1c}
+#result .ok{font-weight:700;color:#3b5a24}
+.acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.main{background:var(--tomato);color:#fff;border:0;border-radius:4px;font-weight:700;font-size:21px;padding:15px 34px}
+.main:disabled{background:#8b7762;cursor:default}
+.side{background:var(--ink);color:#fff;border:0;border-radius:4px;font-weight:700;padding:13px 20px}
+@media(max-width:720px){#cloth{inset:0 2%}h1{left:calc(2% + 52px);top:16px;font-size:25px}#count{right:calc(2% + 52px);top:16px;font-size:25px}.seat svg{display:none}.dish{width:25vw}.dish.passed{width:13vw}.dish span{font-size:12px;white-space:normal;width:24vw;text-align:center;padding:2px 4px}.two{gap:8px}#panel{padding:16px}.main{flex:1}#count3{font-size:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="table">
+  <div id="cloth"></div>
+  <h1>Pass the Salt</h1>
+  <div id="count" aria-live="polite"></div>
+  <div class="seat" id="them"><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M8 4v28M12 4v28M16 4v28M8 32q4 8 8 0M12 36v78" stroke="#8d8a83" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="setting">Them</div><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M9 4q9 20 5 56h-5z" fill="#b9b6ae"/><path d="M11 60v54" stroke="#8d8a83" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div class="seat" id="you"><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M8 4v28M12 4v28M16 4v28M8 32q4 8 8 0M12 36v78" stroke="#8d8a83" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="setting">You</div><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M9 4q9 20 5 56h-5z" fill="#b9b6ae"/><path d="M11 60v54" stroke="#8d8a83" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div id="dishes"></div>
+  <div id="done"><b>Dinner is served</b><button class="link" id="reset">Lay the table again</button></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="line">
+  <div id="panel">
+    <button id="close" aria-label="Close">×</button>
+    <h2 id="line"></h2>
+    <form id="own"><label class="sr" for="owntext">Your line</label><input id="owntext" maxlength="120" placeholder="Save me some cake" autocomplete="off"><button class="side" id="make">Show me</button></form>
+    <div class="two">
+      <figure><video id="clip" loop muted playsinline></video><figcaption>Watch</figcaption></figure>
+      <figure id="camfig"><video id="cam" muted playsinline></video><div id="hand" aria-hidden="true"><svg width="92" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34V14a4 4 0 0 1 8 0v14V9a4 4 0 0 1 8 0v19V13a4 4 0 0 1 8 0v24c0 12-6 20-16 20-8 0-11-5-15-12l-5-9c-2-4 3-7 6-4z"/></svg></div><div id="count3" aria-hidden="true"></div><figcaption id="camcap">You</figcaption></figure>
+    </div>
+    <div id="result" role="status" aria-live="polite"></div>
+    <div class="acts"><button class="main" id="sign-btn">Sign it</button><button class="link" id="sample-btn">No camera? Use the sample signer</button></div>
+  </div>
+</dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const plate = (food) => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#fdf8ec" stroke="#d9c9a5" stroke-width="2"/><circle cx="60" cy="60" r="42" fill="#f5ecd6" stroke="#e5d7b6"/>${food}</svg>`;
+const DISHES = [
+  { id:'salt', line:'Can you pass the salt?', name:'Pass the salt', x:27, y:38,
+    art:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="62" rx="40" ry="40" fill="#8fa9a3"/><circle cx="60" cy="58" r="35" fill="#b9cec8"/><circle cx="60" cy="58" r="25" fill="#dfe9e5"/><g fill="#4f6661"><circle cx="60" cy="58" r="3"/><circle cx="60" cy="46" r="3"/><circle cx="60" cy="70" r="3"/><circle cx="48" cy="58" r="3"/><circle cx="72" cy="58" r="3"/></g></svg>` },
+  { id:'day', line:'How was your day?', name:'Your day', x:50, y:38,
+    art:plate('<circle cx="60" cy="60" r="36" fill="#c8482e"/><path d="M36 52q12-10 24 0t24 0M34 66q13-10 26 0t26 0M42 80q9-7 18 0t18 0" stroke="#f0a05a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 40q12-14 18 0-10 8-18 0zM48 74q-12 6-14-6 10-4 14 6z" fill="#4b6b32"/>') },
+  { id:'funny', line:'I will tell you why we are laughing.', name:'The joke', x:73, y:38,
+    art:plate('<path d="M60 60L92 42A37 37 0 1 1 60 23z" fill="#d99a45"/><path d="M60 60L86 45A30 30 0 1 1 60 30z" fill="#7b2440"/><path d="M34 48l44 40M30 66l32 28M48 34l42 36M88 50L50 92M74 36L32 78" stroke="#e7b365" stroke-width="5"/>') },
+  { id:'more', line:'Do you want more food?', name:'More food', x:27, y:66,
+    art:plate('<circle cx="60" cy="60" r="36" fill="#eeb33b"/><path d="M34 56q8-12 16 0t16 0 16 0M38 72q8-12 16 0t16 0 14 0M44 42q8-10 16 0t16 0" stroke="#fbe08f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="52" cy="52" r="8" fill="#9a4a2a"/><circle cx="72" cy="64" r="8" fill="#9a4a2a"/><circle cx="54" cy="76" r="7" fill="#9a4a2a"/>') },
+  { id:'help', line:'Do you need help?', name:'Need help?', x:50, y:66,
+    art:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 56q0-30 46-30t46 30q0 42-46 42T14 56z" fill="#a9652f"/><path d="M22 54q0-22 38-22t38 22q0 32-38 32T22 54z" fill="#c98544"/><path d="M36 40q8 16 0 34M54 36q8 22 0 46M72 36q8 22 0 46M88 42q6 14 0 30" stroke="#eabf7e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>' },
+  { id:'love', line:'I love you.', name:'I love you', x:73, y:66,
+    art:plate('<path d="M60 92C20 66 28 32 48 34q9 1 12 11 3-10 12-11c20-2 28 32-12 58z" fill="#b5392a"/><path d="M42 48q3-6 8-5" stroke="#f0a69a" stroke-width="4" fill="none" stroke-linecap="round"/>') },
+  { id:'own', line:'Your own line', name:'Your own line', x:88, y:88, art:plate('<path d="M60 44v32M44 60h32" stroke="#b5392a" stroke-width="6" stroke-linecap="round"/>') },
+];
+const SIX = DISHES.slice(0, 6);
+
+// ---- code decides, not the model ----
+const STOP = new Set('a an the to of is are am was were be been do does did can could will would you your i we me my us it its that this in on at for and or so please some going gonna just there here with'.split(' '));
+const SAME = [['salt','salts','salty'],['pass','give','hand','passing'],['day','today'],['how'],['tell','explain','telling','explaining','say'],['why','reason','because'],['laugh','laughing','laughed','laughs','funny','joke'],['want','wants','like','wanna'],['more','extra','another','again'],['food','eat','eating','meal'],['need','needs'],['help','helping','assistance','assist'],['love','loves','loved']];
+const root = (w) => { const g = SAME.find((s) => s.includes(w)); return g ? g[0] : w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w.replace(/s$/, ''); };
+const words = (t) => String(t || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+const keys = (t) => { const k = words(t).filter((w) => !STOP.has(w)); return [...new Set(k.length ? k : words(t))]; };
+function judge(target, heard) {
+  const want = keys(target), got = new Set(words(heard).map(root));
+  const missed = want.filter((w) => !got.has(root(w)));
+  return { pass: want.length > 0 && (want.length - missed.length) / want.length >= 0.5, missed };
+}
+window.judge = judge;
+
+// ---- table ----
+let passed = new Set();
+try { passed = new Set(JSON.parse(localStorage.getItem('salt') || '[]').filter((id) => SIX.some((d) => d.id === id))); } catch {}
+const save = () => { try { localStorage.setItem('salt', JSON.stringify([...passed])); } catch {} };
+const SPOT = [[28,13],[36,13],[40.5,30],[59.5,30],[64,13],[72,13]];
+for (const d of DISHES) {
+  const b = document.createElement('button');
+  b.className = 'dish'; b.id = 'dish-' + d.id;
+  b.innerHTML = d.art + `<span>${d.name}</span>`;
+  b.onclick = () => open(d);
+  $('#dishes').append(b);
+}
+function lay() {
+  DISHES.forEach((d, i) => {
+    const el = $('#dish-' + d.id), on = passed.has(d.id);
+    el.classList.toggle('passed', on);
+    const [x, y] = on ? SPOT[i] : [d.x, d.y];
+    el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%');
+    el.setAttribute('aria-label', d.line + (on ? ' Passed.' : ''));
+  });
+  $('#count').textContent = `${passed.size}/6`;
+  document.body.classList.toggle('full', passed.size === 6);
+}
+$('#reset').onclick = () => { passed.clear(); save(); lay(); $('#dish-salt').focus(); };
+
+// ---- panel ----
+let cur = null, clipUrl = null, stream = null, rec = null, run = 0, timer = null;
+const dlg = $('#dlg'), cam = $('#cam'), clip = $('#clip'), signBtn = $('#sign-btn'), sampleBtn = $('#sample-btn'), result = $('#result');
+const say = (html) => { result.innerHTML = html; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const busy = (on) => { signBtn.disabled = on; sampleBtn.disabled = on || !clipUrl; $('#make').disabled = on; };
+
+function setClip(url) { clipUrl = url; if (url) { clip.src = url; clip.play().catch(() => {}); } else { clip.removeAttribute('src'); clip.load(); } }
+function open(d) {
+  cur = { ...d }; run++;
+  $('#panel').classList.toggle('isown', d.id === 'own');
+  $('#line').textContent = d.line;
+  setClip(d.id === 'own' ? null : `clips/${d.id}.mp4`);
+  say(''); signBtn.textContent = 'Sign it'; busy(false);
+  signBtn.disabled = d.id === 'own';
+  dlg.showModal();
+  (d.id === 'own' ? $('#owntext') : signBtn).focus();
+}
+function stopCam() {
+  clearTimeout(timer);
+  if (rec && rec.state !== 'inactive') { rec.ondataavailable = rec.onstop = null; rec.stop(); }
+  rec = null; stream?.getTracks().forEach((t) => t.stop()); stream = null; cam.srcObject = null;
+  $('#camfig').classList.remove('rec'); $('#count3').textContent = ''; $('#hand').style.display = '';
+}
+dlg.addEventListener('close', () => { run++; stopCam(); clip.pause(); });
+$('#close').onclick = () => dlg.close();
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `The server answered ${r.status}.`);
+  return j;
+}
+async function finish(kind, id, me) {
+  const end = Date.now() + (kind === 'sign' ? 150000 : 90000);
+  while (Date.now() < end) {
+    const j = await api(`/api/job?kind=${kind}&id=${encodeURIComponent(id)}`);
+    if (me !== run) return null;
+    if (j.status === 'completed') return j;
+    if (j.status === 'failed' || j.status === 'canceled') throw new Error(j.error || 'That clip could not be read.');
+    await sleep(900);
+  }
+  throw new Error('That took too long.');
+}
+const b64 = (blob) => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
+
+async function readClip(blob, sample, gen) {
+  const me = run; busy(true); say('<small>Reading…</small>');
+  try {
+    const { id } = await api('/api/read', gen ? { generation_id: gen } : { data: await b64(blob), mime_type: (blob.type || 'video/mp4').split(';')[0] });
+    const j = await finish('read', id, me);
+    if (!j) return;
+    const heard = (j.text || '').trim(), v = judge(cur.line, heard);
+    say(`<small>${sample ? 'Sample signer. ' : ''}They would read:</small>` + (heard ? `<q>${esc(heard)}</q>` : '<q>…</q>') +
+      (v.pass ? '<div class="ok">Passed</div>' : `<div class="miss">Missed: ${v.missed.map(esc).join(', ')}</div>`));
+    signBtn.textContent = 'Again'; busy(false);
+    if (v.pass && cur.id !== 'own') {
+      await sleep(2400); if (me !== run) return;
+      const id = cur.id; dlg.close(); await sleep(150); passed.add(id); save(); lay();
+      (passed.size === 6 ? $('#reset') : $('#dish-' + SIX.find((d) => !passed.has(d.id)).id)).focus();
+    }
+  } catch (e) { if (me === run) { say(`<div class="miss">${esc(e.message)}</div>`); signBtn.textContent = 'Again'; busy(false); } }
+}
+
+signBtn.onclick = async () => {
+  if (rec && rec.state === 'recording') return rec.stop();
+  const me = run; say(''); busy(true);
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser has no camera access.');
+    stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+    if (me !== run) return stopCam();
+    cam.srcObject = stream; await cam.play(); $('#hand').style.display = 'none';
+    for (const n of [3, 2, 1]) { $('#count3').textContent = n; await sleep(800); if (me !== run) return stopCam(); }
+    $('#count3').textContent = '';
+    const type = ['video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp8', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t)) || '';
+    const parts = []; rec = new MediaRecorder(stream, { ...(type && { mimeType: type }), videoBitsPerSecond: 1000000 });
+    rec.ondataavailable = (e) => e.data.size && parts.push(e.data);
+    rec.onstop = () => { const blob = new Blob(parts, { type: (type || 'video/webm').split(';')[0] }); rec = null; stopCam(); readClip(blob, false); };
+    rec.start(); $('#camfig').classList.add('rec'); signBtn.disabled = false; signBtn.textContent = 'Done';
+    timer = setTimeout(() => rec?.state === 'recording' && rec.stop(), 8000);
+  } catch (e) {
+    stopCam(); if (me !== run) return;
+    say(`<div class="miss">${e.name === 'NotAllowedError' ? 'The camera is blocked. Allow it in your browser.' : e.name === 'NotFoundError' ? 'No camera found.' : esc(e.message)}</div>`);
+    signBtn.textContent = 'Again'; busy(false);
+  }
+};
+sampleBtn.onclick = async () => {
+  const me = run; busy(true); say('<small>Reading…</small>');
+  try {
+    if (cur.gen) return await readClip(null, true, cur.gen);
+    const r = await fetch(clipUrl); if (!r.ok) throw new Error('The sample clip is missing.');
+    const raw = await r.blob(); if (me !== run) return;
+    await readClip(new Blob([raw], { type: 'video/mp4' }), true);
+  } catch (e) { if (me === run) { say(`<div class="miss">${esc(e.message)}</div>`); busy(false); } }
+};
+$('#own').onsubmit = async (e) => {
+  e.preventDefault(); const text = $('#owntext').value.trim(); if (!text) return $('#owntext').focus();
+  const me = ++run; stopCam(); setClip(null); busy(true); say('<small>Making the clip…</small>');
+  try {
+    const { id } = await api('/api/sign', { text });
+    const j = await finish('sign', id, me); if (!j) return;
+    if (!j.url) throw new Error('No clip came back.');
+    cur.line = text; cur.gen = id; $('#line').textContent = text; setClip(j.url); say(''); signBtn.textContent = 'Sign it'; busy(false); signBtn.focus();
+  } catch (err) { if (me === run) { say(`<div class="miss">${esc(err.message)}</div>`); busy(false); signBtn.disabled = cur.line === 'Your own line'; } }
+};
+lay();
+</script>
+</body>
+</html>

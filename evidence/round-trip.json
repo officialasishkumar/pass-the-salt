@@ -1,0 +1,116 @@
+{
+ "salt": {
+  "line": "Can you pass the salt?",
+  "generated_by": "slg.3.md",
+  "generate_s": 5.8,
+  "read": {
+   "iris.5.glance": {
+    "text": "Can you pass the train?",
+    "seconds": 9.4,
+    "status": "completed",
+    "error": null
+   },
+   "iris.5.view": {
+    "text": "Can you pass the train?",
+    "seconds": 14.8,
+    "status": "completed",
+    "error": null
+   }
+  }
+ },
+ "day": {
+  "line": "How was your day?",
+  "generated_by": "slg.3.md",
+  "generate_s": 4.1,
+  "read": {
+   "iris.5.glance": {
+    "text": "How's your day?",
+    "seconds": 9.1,
+    "status": "completed",
+    "error": null
+   },
+   "iris.5.view": {
+    "text": "How was your day?",
+    "seconds": 8.1,
+    "status": "completed",
+    "error": null
+   }
+  }
+ },
+ "funny": {
+  "line": "I will tell you why we are laughing.",
+  "generated_by": "slg.3.md",
+  "generate_s": 8.4,
+  "read": {
+   "iris.5.glance": {
+    "text": "I'll tell you why we laugh.",
+    "seconds": 14.7,
+    "status": "completed",
+    "error": null
+   },
+   "iris.5.view": {
+    "text": "I'll tell you why we laugh.",
+    "seconds": 11.2,
+    "status": "completed",
+    "error": null
+   }
+  }
+ },
+ "more": {
+  "line": "Do you want more food?",
+  "generated_by": "slg.3.md",
+  "generate_s": 5.8,
+  "read": {
+   "iris.5.glance": {
+    "text": "Do you want more food?",
+    "seconds": 9.2,
+    "status": "completed",
+    "error": null
+   },
+   "iris.5.view": {
+    "text": "Do you want more food?",
+    "seconds": 14.8,
+    "status": "completed",
+    "error": null
+   }
+  }
+ },
+ "help": {
+  "line": "Do you need help?",
+  "generated_by": "slg.3.md",
+  "generate_s": 4.1,
+  "read": {
+   "iris.5.glance": {
+    "text": "Do you need help?",
+    "seconds": 9.1,
+    "status": "completed",
+    "error": null
+   },
+   "iris.5.view": {
+    "text": "Do you need help?",
+    "seconds": 11.5,
+    "status": "completed",
+    "error": null
+   }
+  }
+ },
+ "love": {
+  "line": "I love you.",
+  "generated_by": "slg.3.md",
+  "generate_s": 7.5,
+  "read": {
+   "iris.5.glance": {
+    "text": "I love you.",
+    "seconds": 14.5,
+    "status": "completed",
+    "error": null
+   },
+   "iris.5.view": {
+    "text": "I love you.",
+    "seconds": 7.8,
+    "status": "completed",
+    "error": null
+   }
+  }
+ }
+}
