@@ -28,6 +28,8 @@ button{cursor:pointer}
 #them{top:-5vh}#you{bottom:-5vh}
 #them .setting{padding-top:4vh}#you .setting{padding-bottom:4vh}
 h1{position:absolute;left:calc(11% + 62px);top:26px;font:400 clamp(30px,5vh,48px)/.95 Gloock,Georgia,serif;max-width:4.6em;color:var(--tomato)}
+h1 small{display:block;margin-top:10px;font:700 17px/1.25 Figtree,system-ui,sans-serif;color:var(--ink);width:12em}
+.full h1 small{display:none}
 #count{position:absolute;right:calc(11% + 62px);top:28px;font:400 clamp(30px,5vh,48px)/1 Gloock,Georgia,serif}
 .dish{position:absolute;left:var(--x);top:var(--y);width:min(20vh,15vw);aspect-ratio:1;border:0;padding:0;background:none;transform:translate(-50%,-50%);transition:left 1.3s cubic-bezier(.3,.9,.3,1),top 1.3s cubic-bezier(.3,.9,.3,1),width 1.3s}
 .dish svg{width:100%;height:100%;display:block;filter:drop-shadow(0 9px 8px rgba(60,30,10,.38));transition:transform .2s}
@@ -51,6 +53,11 @@ dialog::backdrop{background:rgba(50,24,8,.62)}
 figure{position:relative;aspect-ratio:4/3;background:#3a2415;border-radius:4px;overflow:hidden}
 figure video{width:100%;height:100%;object-fit:cover;display:block}
 #cam{transform:scaleX(-1)}
+#back{position:absolute;left:10px;right:10px;bottom:10px;padding:5px 12px;border-radius:3px;font-weight:700;background:var(--plate)}
+#back:empty{display:none}#back.good{background:#3b5a24;color:#fff}#back.poor{background:var(--yolk)}
+.wait{display:flex;align-items:center;gap:14px;font:400 clamp(25px,3.6vw,38px)/1.1 Gloock,Georgia,serif}
+.wait i{width:30px;height:30px;border-radius:50%;border:5px solid var(--rim);border-top-color:var(--tomato);animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
 figcaption{position:absolute;left:10px;top:10px;background:var(--plate);padding:2px 10px;border-radius:3px;font-weight:700;font-size:15px}
 #count3{position:absolute;inset:0;display:grid;place-items:center;font:400 130px/1 Gloock,Georgia,serif;color:#fff;text-shadow:0 4px 20px #000}
 figure.rec{box-shadow:0 0 0 6px var(--tomato)}
@@ -66,12 +73,13 @@ figure.rec{box-shadow:0 0 0 6px var(--tomato)}
 .side{background:var(--ink);color:#fff;border:0;border-radius:4px;font-weight:700;padding:13px 20px}
 @media(max-width:720px){#cloth{inset:0 2%}h1{left:calc(2% + 52px);top:16px;font-size:25px}#count{right:calc(2% + 52px);top:16px;font-size:25px}.seat svg{display:none}.dish{width:25vw}.dish.passed{width:13vw}.dish span{font-size:12px;white-space:normal;width:24vw;text-align:center;padding:2px 4px}.two{gap:8px}#panel{padding:16px}.main{flex:1}#count3{font-size:80px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:720px){h1{max-width:3.4em;z-index:2}h1 small{font-size:14px;width:7em}.seat .setting{width:104px;font-size:16px}#them{top:-22px}#you{bottom:-22px}#dish-own{--x:84%!important;--y:89%!important;width:18vw}}
 </style>
 </head>
 <body>
 <main id="table">
   <div id="cloth"></div>
-  <h1>Pass the Salt</h1>
+  <h1>Pass the Salt<small>Pick a dish. Sign its line.</small></h1>
   <div id="count" aria-live="polite"></div>
   <div class="seat" id="them"><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M8 4v28M12 4v28M16 4v28M8 32q4 8 8 0M12 36v78" stroke="#8d8a83" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="setting">Them</div><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M9 4q9 20 5 56h-5z" fill="#b9b6ae"/><path d="M11 60v54" stroke="#8d8a83" stroke-width="5" stroke-linecap="round"/></svg></div>
   <div class="seat" id="you"><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M8 4v28M12 4v28M16 4v28M8 32q4 8 8 0M12 36v78" stroke="#8d8a83" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="setting">You</div><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M9 4q9 20 5 56h-5z" fill="#b9b6ae"/><path d="M11 60v54" stroke="#8d8a83" stroke-width="5" stroke-linecap="round"/></svg></div>
@@ -85,7 +93,7 @@ figure.rec{box-shadow:0 0 0 6px var(--tomato)}
     <h2 id="line"></h2>
     <form id="own"><label class="sr" for="owntext">Your line</label><input id="owntext" maxlength="120" placeholder="Save me some cake" autocomplete="off"><button class="side" id="make">Show me</button></form>
     <div class="two">
-      <figure><video id="clip" loop muted playsinline></video><figcaption>Watch</figcaption></figure>
+      <figure><video id="clip" loop muted playsinline></video><figcaption>Watch</figcaption><div id="back" role="status"></div></figure>
       <figure id="camfig"><video id="cam" muted playsinline></video><div id="hand" aria-hidden="true"><svg width="92" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34V14a4 4 0 0 1 8 0v14V9a4 4 0 0 1 8 0v19V13a4 4 0 0 1 8 0v24c0 12-6 20-16 20-8 0-11-5-15-12l-5-9c-2-4 3-7 6-4z"/></svg></div><div id="count3" aria-hidden="true"></div><figcaption id="camcap">You</figcaption></figure>
     </div>
     <div id="result" role="status" aria-live="polite"></div>
@@ -109,7 +117,7 @@ const DISHES = [
     art:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 56q0-30 46-30t46 30q0 42-46 42T14 56z" fill="#a9652f"/><path d="M22 54q0-22 38-22t38 22q0 32-38 32T22 54z" fill="#c98544"/><path d="M36 40q8 16 0 34M54 36q8 22 0 46M72 36q8 22 0 46M88 42q6 14 0 30" stroke="#eabf7e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>' },
   { id:'love', must:'love', line:'I love you.', name:'I love you', x:73, y:66,
     art:plate('<path d="M60 92C20 66 28 32 48 34q9 1 12 11 3-10 12-11c20-2 28 32-12 58z" fill="#b5392a"/><path d="M42 48q3-6 8-5" stroke="#f0a69a" stroke-width="4" fill="none" stroke-linecap="round"/>') },
-  { id:'own', line:'Your own line', name:'Your own line', x:88, y:88, art:plate('<path d="M60 44v32M44 60h32" stroke="#b5392a" stroke-width="6" stroke-linecap="round"/>') },
+  { id:'own', line:'Your own line', name:'Your own line', x:80, y:83, art:plate('<path d="M60 44v32M44 60h32" stroke="#b5392a" stroke-width="6" stroke-linecap="round"/>') },
 ];
 const SIX = DISHES.slice(0, 6);
 
@@ -160,7 +168,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const busy = (on) => { signBtn.disabled = on; sampleBtn.disabled = on || !clipUrl; $('#make').disabled = on; };
 
-function setClip(url) { clipUrl = url; if (url) { clip.src = url; clip.play().catch(() => {}); } else { clip.removeAttribute('src'); clip.load(); } }
+function setClip(url) { clipUrl = url; $('#back').textContent = ''; $('#back').className = ''; if (url) { clip.src = url; clip.defaultPlaybackRate = clip.playbackRate = .6; clip.play().catch(() => {}); } else { clip.removeAttribute('src'); clip.load(); } }
 function open(d) {
   cur = { ...d }; run++;
   $('#panel').classList.toggle('isown', d.id === 'own');
@@ -200,7 +208,7 @@ async function finish(kind, id, me) {
 const b64 = (blob) => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(blob); });
 
 async function readClip(blob, sample, gen) {
-  const me = run; busy(true); say('<small>Reading…</small>');
+  const me = run; busy(true); say('<div class="wait"><i></i>Reading you…</div>');
   try {
     const { id } = await api('/api/read', gen ? { generation_id: gen } : { data: await b64(blob), mime_type: (blob.type || 'video/mp4').split(';')[0] });
     const j = await finish('read', id, me);
@@ -240,7 +248,7 @@ signBtn.onclick = async () => {
   }
 };
 sampleBtn.onclick = async () => {
-  const me = run; busy(true); say('<small>Reading…</small>');
+  const me = run; busy(true); say('<div class="wait"><i></i>Reading you…</div>');
   try {
     if (cur.gen) return await readClip(null, true, cur.gen);
     const r = await fetch(clipUrl); if (!r.ok) throw new Error('The sample clip is missing.');
@@ -248,14 +256,25 @@ sampleBtn.onclick = async () => {
     await readClip(new Blob([raw], { type: 'video/mp4' }), true);
   } catch (e) { if (me === run) { say(`<div class="miss">${esc(e.message)}</div>`); busy(false); } }
 };
+// The avatar can be unclear too, so its clip is read back before you copy it.
+async function readBack(gen, text, me) {
+  const tag = $('#back'); tag.textContent = 'Checking the signing…';
+  try {
+    const { id } = await api('/api/read', { generation_id: gen });
+    const j = await finish('read', id, me); if (!j) return;
+    const ok = judge(text, j.text).missed.length === 0;
+    tag.textContent = ok ? `Read back: ${j.text}` : `Signed unclearly: ${j.text || 'nothing read'}`; tag.className = ok ? 'good' : 'poor';
+  } catch { if (me === run) { tag.textContent = 'Not checked'; tag.className = 'poor'; } }
+}
 $('#own').onsubmit = async (e) => {
   e.preventDefault(); const text = $('#owntext').value.trim(); if (!text) return $('#owntext').focus();
-  const me = ++run; stopCam(); setClip(null); busy(true); say('<small>Making the clip…</small>');
+  const me = ++run; stopCam(); setClip(null); busy(true); say('<div class="wait"><i></i>Making the clip…</div>');
   try {
     const { id } = await api('/api/sign', { text });
     const j = await finish('sign', id, me); if (!j) return;
     if (!j.url) throw new Error('No clip came back.');
     cur.line = text; cur.gen = id; $('#line').textContent = text; setClip(j.url); say(''); signBtn.textContent = 'Sign it'; busy(false); signBtn.focus();
+    readBack(id, text, me);
   } catch (err) { if (me === run) { say(`<div class="miss">${esc(err.message)}</div>`); busy(false); signBtn.disabled = cur.line === 'Your own line'; } }
 };
 lay();
