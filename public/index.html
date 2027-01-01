@@ -55,11 +55,11 @@ figure{position:relative;aspect-ratio:4/3;background:#3a2415;border-radius:4px;o
 figure video{width:100%;height:100%;object-fit:cover;display:block}
 #cam{transform:scaleX(-1)}
 #back{position:absolute;left:10px;right:10px;bottom:10px;padding:5px 12px;border-radius:3px;font-weight:700;background:var(--plate)}
-#back:empty{display:none}#back.good{background:#3b5a24;color:#fff}#back.poor{background:var(--yolk)}
+#back:empty{display:none}figure:has(#back:not(:empty)) figcaption{display:none}#back.good{background:#3b5a24;color:#fff}#back.poor{background:var(--yolk)}
 .wait{display:flex;align-items:center;gap:14px;font:400 clamp(25px,3.6vw,38px)/1.1 Gloock,Georgia,serif}
 .wait i{width:30px;height:30px;border-radius:50%;border:5px solid var(--rim);border-top-color:var(--tomato);animation:turn 1s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
-figcaption{position:absolute;left:10px;top:10px;background:var(--plate);padding:2px 10px;border-radius:3px;font-weight:700;font-size:15px}
+figcaption{position:absolute;left:10px;bottom:10px;background:var(--plate);padding:2px 10px;border-radius:3px;font-weight:700;font-size:15px}
 #count3{position:absolute;inset:0;display:grid;place-items:center;font:400 130px/1 Gloock,Georgia,serif;color:#fff;text-shadow:0 4px 20px #000}
 figure.rec{box-shadow:0 0 0 6px var(--tomato)}
 #hand{position:absolute;inset:0;display:grid;place-items:center;color:#f3e3c4}
@@ -80,7 +80,7 @@ figure.rec{box-shadow:0 0 0 6px var(--tomato)}
 <body>
 <main id="table">
   <div id="cloth"></div>
-  <h1>Pass the Salt<small>Pick a dish. Sign its line.</small></h1>
+  <h1>Pass the Salt<small>Sign dinner with your Deaf family.<br>Pick a dish.</small></h1>
   <div id="count" aria-live="polite"></div>
   <div class="seat" id="them"><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M8 4v28M12 4v28M16 4v28M8 32q4 8 8 0M12 36v78" stroke="#8d8a83" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="setting">Them</div><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M9 4q9 20 5 56h-5z" fill="#b9b6ae"/><path d="M11 60v54" stroke="#8d8a83" stroke-width="5" stroke-linecap="round"/></svg></div>
   <div class="seat" id="you"><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M8 4v28M12 4v28M16 4v28M8 32q4 8 8 0M12 36v78" stroke="#8d8a83" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="setting">You</div><svg viewBox="0 0 24 120" aria-hidden="true"><path d="M9 4q9 20 5 56h-5z" fill="#b9b6ae"/><path d="M11 60v54" stroke="#8d8a83" stroke-width="5" stroke-linecap="round"/></svg></div>
