@@ -20,7 +20,7 @@ An empty plate takes any sentence you type.
 | Make the clips and "Your own line" | `POST /v1/sign/generations` | `slg.3.md` |
 
 - `api/read.js`, `api/sign.js` and `api/job.js` call the API. The key stays on the server.
-- The model only reads. Plain code in `public/index.html` (`judge`) compares key words: half or more, and the dish moves.
+- The model only reads. Plain code in `public/index.html` (`judge`) compares key words: half or more, including the line's main word, and the dish moves.
 - "Use the sample signer" sends the avatar's clip through the same path, for people without a camera. It is labelled on screen.
 - The recording goes to Sign-Speak to be read. This site keeps no copy.
 

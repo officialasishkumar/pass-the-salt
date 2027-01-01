@@ -97,17 +97,17 @@ figure.rec{box-shadow:0 0 0 6px var(--tomato)}
 const $ = (s) => document.querySelector(s);
 const plate = (food) => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#fdf8ec" stroke="#d9c9a5" stroke-width="2"/><circle cx="60" cy="60" r="42" fill="#f5ecd6" stroke="#e5d7b6"/>${food}</svg>`;
 const DISHES = [
-  { id:'salt', line:'Can you pass the salt?', name:'Pass the salt', x:27, y:38,
+  { id:'salt', must:'salt', line:'Can you pass the salt?', name:'Pass the salt', x:27, y:38,
     art:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="62" rx="40" ry="40" fill="#8fa9a3"/><circle cx="60" cy="58" r="35" fill="#b9cec8"/><circle cx="60" cy="58" r="25" fill="#dfe9e5"/><g fill="#4f6661"><circle cx="60" cy="58" r="3"/><circle cx="60" cy="46" r="3"/><circle cx="60" cy="70" r="3"/><circle cx="48" cy="58" r="3"/><circle cx="72" cy="58" r="3"/></g></svg>` },
-  { id:'day', line:'How was your day?', name:'Your day', x:50, y:38,
+  { id:'day', must:'day', line:'How was your day?', name:'Your day', x:50, y:38,
     art:plate('<circle cx="60" cy="60" r="36" fill="#c8482e"/><path d="M36 52q12-10 24 0t24 0M34 66q13-10 26 0t26 0M42 80q9-7 18 0t18 0" stroke="#f0a05a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 40q12-14 18 0-10 8-18 0zM48 74q-12 6-14-6 10-4 14 6z" fill="#4b6b32"/>') },
-  { id:'funny', line:'I will tell you why we are laughing.', name:'The joke', x:73, y:38,
+  { id:'funny', must:'laughing', line:'I will tell you why we are laughing.', name:'The joke', x:73, y:38,
     art:plate('<path d="M60 60L92 42A37 37 0 1 1 60 23z" fill="#d99a45"/><path d="M60 60L86 45A30 30 0 1 1 60 30z" fill="#7b2440"/><path d="M34 48l44 40M30 66l32 28M48 34l42 36M88 50L50 92M74 36L32 78" stroke="#e7b365" stroke-width="5"/>') },
-  { id:'more', line:'Do you want more food?', name:'More food', x:27, y:66,
+  { id:'more', must:'food', line:'Do you want more food?', name:'More food', x:27, y:66,
     art:plate('<circle cx="60" cy="60" r="36" fill="#eeb33b"/><path d="M34 56q8-12 16 0t16 0 16 0M38 72q8-12 16 0t16 0 14 0M44 42q8-10 16 0t16 0" stroke="#fbe08f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="52" cy="52" r="8" fill="#9a4a2a"/><circle cx="72" cy="64" r="8" fill="#9a4a2a"/><circle cx="54" cy="76" r="7" fill="#9a4a2a"/>') },
-  { id:'help', line:'Do you need help?', name:'Need help?', x:50, y:66,
+  { id:'help', must:'help', line:'Do you need help?', name:'Need help?', x:50, y:66,
     art:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 56q0-30 46-30t46 30q0 42-46 42T14 56z" fill="#a9652f"/><path d="M22 54q0-22 38-22t38 22q0 32-38 32T22 54z" fill="#c98544"/><path d="M36 40q8 16 0 34M54 36q8 22 0 46M72 36q8 22 0 46M88 42q6 14 0 30" stroke="#eabf7e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>' },
-  { id:'love', line:'I love you.', name:'I love you', x:73, y:66,
+  { id:'love', must:'love', line:'I love you.', name:'I love you', x:73, y:66,
     art:plate('<path d="M60 92C20 66 28 32 48 34q9 1 12 11 3-10 12-11c20-2 28 32-12 58z" fill="#b5392a"/><path d="M42 48q3-6 8-5" stroke="#f0a69a" stroke-width="4" fill="none" stroke-linecap="round"/>') },
   { id:'own', line:'Your own line', name:'Your own line', x:88, y:88, art:plate('<path d="M60 44v32M44 60h32" stroke="#b5392a" stroke-width="6" stroke-linecap="round"/>') },
 ];
@@ -119,10 +119,11 @@ const SAME = [['salt','salts','salty'],['pass','give','hand','passing'],['day','
 const root = (w) => { const g = SAME.find((s) => s.includes(w)); return g ? g[0] : w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w.replace(/s$/, ''); };
 const words = (t) => String(t || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
 const keys = (t) => { const k = words(t).filter((w) => !STOP.has(w)); return [...new Set(k.length ? k : words(t))]; };
-function judge(target, heard) {
+// A pass needs half the key words, and the line's main word if it has one.
+function judge(target, heard, must) {
   const want = keys(target), got = new Set(words(heard).map(root));
   const missed = want.filter((w) => !got.has(root(w)));
-  return { pass: want.length > 0 && (want.length - missed.length) / want.length >= 0.5, missed };
+  return { pass: want.length > 0 && (want.length - missed.length) / want.length >= 0.5 && (!must || got.has(root(must))), missed };
 }
 window.judge = judge;
 
@@ -204,7 +205,7 @@ async function readClip(blob, sample, gen) {
     const { id } = await api('/api/read', gen ? { generation_id: gen } : { data: await b64(blob), mime_type: (blob.type || 'video/mp4').split(';')[0] });
     const j = await finish('read', id, me);
     if (!j) return;
-    const heard = (j.text || '').trim(), v = judge(cur.line, heard);
+    const heard = (j.text || '').trim(), v = judge(cur.line, heard, cur.must);
     say(`<small>${sample ? 'Sample signer. ' : ''}They would read:</small>` + (heard ? `<q>${esc(heard)}</q>` : '<q>…</q>') +
       (v.pass ? '<div class="ok">Passed</div>' : `<div class="miss">Missed: ${v.missed.map(esc).join(', ')}</div>`));
     signBtn.textContent = 'Again'; busy(false);
